@@ -51,18 +51,18 @@ DEFAULT_YOUTUBE_LINK = "https://youtube.com"
 # ── DEFAULT POSTS ────────────────────────────────────
 DEFAULT_POSTS = {
     'join_post': (
-        "╔══════════════════════════╗\n"
-        "   👑 <b>GOD X TEAM HOSTING</b> 👑\n"
-        "╚══════════════════════════╝\n\n"
+        "╔══════════════════╗\n"
+        " 👑 <b>GOD X TEAM HOSTING</b> 👑\n"
+        "╚══════════════════╝\n\n"
         "🔒 <b>ACCESS VERIFICATION REQUIRED</b>\n\n"
         "👋 Welcome, <b>{name}</b>!\n"
         "Please join all channels below and tap <b>Verify Join</b> to unlock 24/7 Hosting."
     ),
     'main_post': (
-        "╔══════════════════════════╗\n"
-        "   👑 <b>GOD X TEAM HOSTING</b> 👑\n"
-        "   ⚡ <i>Premium 24/7 Cloud Panel</i>\n"
-        "╚══════════════════════════╝\n\n"
+        "╔══════════════════╗\n"
+        " 👑 <b>GOD X TEAM HOSTING</b> 👑\n"
+        " ⚡ <i>Premium 24/7 Cloud Panel</i>\n"
+        "╚══════════════════╝\n\n"
         "👤 <b>User:</b> {name}\n"
         "🆔 <b>ID:</b> <code>{id}</code>\n"
         "💎 <b>Plan:</b> {plan}\n"
@@ -70,24 +70,24 @@ DEFAULT_POSTS = {
         "👇 <i>Select an option below:</i>"
     ),
     'upload_post': (
-        "╔══════════════════════════╗\n"
-        "   📤 <b>UPLOAD BOT FILE</b> 📤\n"
-        "╚══════════════════════════╝\n\n"
+        "╔══════════════════╗\n"
+        "  📤 <b>UPLOAD BOT FILE</b> 📤\n"
+        "╚══════════════════╝\n\n"
         "👤 <b>Plan:</b> {plan}\n"
         "📦 <b>Your Files:</b> {files}\n\n"
         "<b>Supported Formats:</b> <code>.py</code>, <code>.js</code>, <code>.zip</code>\n"
         "⚡ <i>Just send your file here — auto-hosting is enabled!</i>"
     ),
     'files_post': (
-        "╔══════════════════════════╗\n"
+        "╔══════════════════╗\n"
         "   📁 <b>CHECK FILES</b> 📁\n"
-        "╚══════════════════════════╝\n\n"
+        "╚══════════════════╝\n\n"
         "Tap any bot file below to Start, Stop, or Delete it:"
     ),
     'premium_post': (
-        "╔══════════════════════════╗\n"
-        "   💎 <b>GOD X TEAM PREMIUM</b> 💎\n"
-        "╚══════════════════════════╝\n\n"
+        "╔══════════════════╗\n"
+        "  💎 <b>GOD X TEAM PREMIUM</b> 💎\n"
+        "╚══════════════════╝\n\n"
         "{status}\n\n"
         "<b>⚡ PREMIUM BENEFITS:</b>\n"
         "• 🚀 Full Ultra-Fast Dedicated Speed\n"
@@ -592,14 +592,14 @@ def render_post(key: str, user: types.User, extra: dict = None) -> str:
     return text
 
 
-# ── KEYBOARDS ────────────────────────────────────────
+# ── KEYBOARDS (SIDE-BY-SIDE + BIG SUPPORT) ───────────
 def get_main_keyboard(user_id: int):
     sup_url = get_setting('support_link', DEFAULT_SUPPORT_LINK)
     rows = [
         [ibtn(get_setting('btn_upload', '📤 Upload Bots File'), callback_data="upload_file", style="success"),
          ibtn(get_setting('btn_check_files', '📁 Check Files'), callback_data="check_files", style="primary")],
-        [ibtn(get_setting('btn_buy_premium', '💎 Buy Premium'), callback_data="buy_premium", style="danger")],
-        [ibtn(get_setting('btn_coupon', '🎟️ Coupon Code'), callback_data="redeem_coupon", style="success")],
+        [ibtn(get_setting('btn_buy_premium', '💎 Buy Premium'), callback_data="buy_premium", style="danger"),
+         ibtn(get_setting('btn_coupon', '🎟️ Coupon Code'), callback_data="redeem_coupon", style="success")],
         [ibtn(get_setting('btn_support', '💬 Support'), url=sup_url, style="primary")],
     ]
     if user_id in admin_ids:
@@ -641,7 +641,7 @@ def build_owner_alert_text(user_name: str, user_id: int, file_name: str, pid: in
     badge = "💎 <b>PREMIUM USER</b>" if is_premium_user(user_id) else "🆓 <b>FREE USER</b>"
     spd_txt = "⚡ <b>FULL SPEED 🟢</b>" if speed == 'fast' else "🐢 <b>VERY SLOW SPEED 🔴</b>"
     return (
-        f"╔══════════════════════════╗\n   {badge}\n╚══════════════════════════╝\n\n"
+        f"╔══════════════════╗\n   {badge}\n╚══════════════════╝\n\n"
         f"🚀 <b>New Bot Hosted Automatically!</b>\n\n"
         f"👤 <b>User:</b> {html_lib.escape(user_name)}\n"
         f"🆔 <b>ID:</b> <code>{user_id}</code>\n"
@@ -668,25 +668,25 @@ def cancel_kb(back_cb="admin_panel"):
     return [[ibtn("❌ Cancel", callback_data=back_cb, style="danger")]]
 
 
-# ── OWNER NORMAL RESET (ONLY TEXT, POSTS, BUTTONS & LINKS) ──
+# ── OWNER NORMAL RESET ───────────────────────────────
 @dp.callback_query(F.data == "own_normal_reset")
 async def cb_own_normal_reset(callback: types.CallbackQuery):
     if callback.from_user.id != OWNER_ID:
         return await safe_answer(callback, "❌ Owner only!", show_alert=True)
     await safe_answer(callback)
     text = (
-        "╔══════════════════════════╗\n"
+        "╔══════════════════╗\n"
         "   ♻️ <b>NORMAL RESET</b> ♻️\n"
-        "╚══════════════════════════╝\n\n"
+        "╚══════════════════╝\n\n"
         "<b>What will be reset:</b>\n"
-        "• ✏️ All Posts & Texts (Join, Home, Upload, Files, Premium)\n"
+        "• ✏️ All Posts & Texts\n"
         "• 🔤 All Button Names\n"
         "• 🔗 All Links (Update, Support, Premium, YouTube)\n"
         "• 🛠️ Maintenance & Update Mode → OFF\n\n"
-        "<b>What stays SAFE (NOT touched):</b>\n"
+        "<b>What stays SAFE:</b>\n"
         "• ✅ All uploaded user bot files\n"
-        "• ✅ All currently running bots keep running\n"
-        "• ✅ All users, Premium plans, Coupons & Force-Join channels\n\n"
+        "• ✅ All running bots keep running\n"
+        "• ✅ All users, Premium plans, Coupons & Force-Join\n\n"
         "Confirm Normal Reset?"
     )
     kb = [
@@ -724,23 +724,22 @@ async def cb_own_normal_reset_confirm(callback: types.CallbackQuery, state: FSMC
     )
 
 
-# ── OWNER FULL RESET (FACTORY RESET TO BRAND NEW) ────
+# ── OWNER FULL RESET ─────────────────────────────────
 @dp.callback_query(F.data == "own_full_reset")
 async def cb_own_full_reset(callback: types.CallbackQuery):
     if callback.from_user.id != OWNER_ID:
         return await safe_answer(callback, "❌ Owner only!", show_alert=True)
     await safe_answer(callback)
     text = (
-        "╔══════════════════════════╗\n"
+        "╔══════════════════╗\n"
         "   ⚠️ <b>FULL BOT RESET</b> ⚠️\n"
-        "╚══════════════════════════╝\n\n"
-        "<b>WARNING:</b> This will completely wipe and reset everything back to brand-new defaults:\n\n"
+        "╚══════════════════╝\n\n"
+        "<b>WARNING:</b> This will wipe everything back to brand-new defaults:\n\n"
         "• 🛑 Stop all running bots & delete all hosted files\n"
-        "• ✏️ Reset all Posts, Button Names & Links to default\n"
+        "• ✏️ Reset all Posts, Button Names & Links\n"
         "• 📌 Clear all Force-Join channels & Coupon codes\n"
-        "• 💎 Clear Premium users, Extra Admins & Stats\n"
-        "• 🛠️ Turn OFF Maintenance & Update modes\n\n"
-        "Are you 100% sure you want to continue?"
+        "• 💎 Clear Premium users, Extra Admins & Stats\n\n"
+        "Are you 100% sure?"
     )
     kb = [
         [ibtn("✅ Yes, Full Reset Now", callback_data="own_full_reset_confirm", style="danger")],
@@ -788,13 +787,12 @@ async def cb_own_full_reset_confirm(callback: types.CallbackQuery, state: FSMCon
     await edit_colored(
         callback.message.chat.id,
         callback.message.message_id,
-        "✅ <b>FULL RESET COMPLETE!</b>\n\n"
-        "✨ Your <b>GOD X TEAM Hosting Bot</b>, Home Page, and Admin Panel are now 100% fresh and brand new!",
+        "✅ <b>FULL RESET COMPLETE!</b>\n\n✨ Everything is now 100% fresh and brand new!",
         get_admin_panel_keyboard(OWNER_ID)
     )
 
 
-# ── OWNER FULL CODE CHANGE (DIRECT FROM TELEGRAM) ────
+# ── OWNER FULL CODE CHANGE ───────────────────────────
 @dp.callback_query(F.data == "own_update_code")
 async def cb_own_update_code(callback: types.CallbackQuery, state: FSMContext):
     if callback.from_user.id != OWNER_ID:
@@ -803,14 +801,7 @@ async def cb_own_update_code(callback: types.CallbackQuery, state: FSMContext):
     await state.set_state(AdminStates.owner_update_code)
     await edit_colored(
         callback.message.chat.id, callback.message.message_id,
-        "╔══════════════════════════╗\n"
-        "   🔄 <b>FULL CODE CHANGE</b> 🔄\n"
-        "╚══════════════════════════╝\n\n"
-        "👑 <b>Owner-Only Live Updater</b>\n\n"
-        "Send your new <b>.py file</b> (recommended) OR paste the <b>full Python code</b> here.\n"
-        "• Syntax will be checked automatically\n"
-        "• Old code is backed up to <code>app.py.bak</code>\n"
-        "• Bot will restart automatically with the new code!",
+        "🔄 <b>FULL CODE CHANGE (OWNER ONLY)</b>\n\nSend your new <b>.py file</b> OR paste the <b>full Python code</b> here:",
         cancel_kb("admin_panel")
     )
 
@@ -839,8 +830,7 @@ async def st_own_update_code(message: types.Message, state: FSMContext):
         compile(new_code, str(CURRENT_FILE), "exec")
     except SyntaxError as e:
         await message.answer(
-            f"❌ <b>Syntax Error in New Code! Update Cancelled.</b>\n\n"
-            f"Line {e.lineno}: <code>{html_lib.escape(str(e.msg))}</code>",
+            f"❌ <b>Syntax Error! Update Cancelled.</b>\nLine {e.lineno}: <code>{html_lib.escape(str(e.msg))}</code>",
             parse_mode="HTML"
         )
         return
@@ -854,11 +844,7 @@ async def st_own_update_code(message: types.Message, state: FSMContext):
         await message.answer(f"❌ Failed to write file: <code>{html_lib.escape(str(e))}</code>", parse_mode="HTML")
         return
 
-    await message.answer(
-        "✅ <b>Full Code Updated Successfully!</b>\n\n"
-        "🔄 <i>Restarting bot now... Please wait 3–5 seconds and send /start.</i>",
-        parse_mode="HTML"
-    )
+    await message.answer("✅ <b>Full Code Updated!</b>\n🔄 <i>Restarting bot now... Wait 3–5 seconds and send /start.</i>", parse_mode="HTML")
     await asyncio.sleep(1.5)
     os.execv(sys.executable, [sys.executable, str(CURRENT_FILE)])
 
@@ -913,10 +899,7 @@ async def cb_redeem_coupon(callback: types.CallbackQuery, state: FSMContext):
     await state.set_state(AdminStates.user_redeem_coupon)
     await edit_colored(
         callback.message.chat.id, callback.message.message_id,
-        "╔══════════════════════════╗\n"
-        "   🎟️ <b>REDEEM COUPON CODE</b> 🎟️\n"
-        "╚══════════════════════════╝\n\n"
-        "Please send your <b>Coupon Code</b> below to claim Free Premium:",
+        "🎟️ <b>REDEEM COUPON CODE</b>\n\nPlease send your <b>Coupon Code</b> below to claim Free Premium:",
         cancel_kb("back_to_main")
     )
 
@@ -952,15 +935,12 @@ async def st_user_redeem_coupon(message: types.Message, state: FSMContext):
     db_exec('UPDATE coupons SET used_count = used_count + 1 WHERE code = ?', (c_code,))
 
     await message.answer(
-        f"✅ <b>Successfully! Coupon code is redeemed successfully.</b>\n\n"
-        f"🎟️ <b>Code:</b> <code>{html_lib.escape(c_code)}</code>",
+        f"✅ <b>Successfully! Coupon code is redeemed successfully.</b>\n\n🎟️ <b>Code:</b> <code>{html_lib.escape(c_code)}</code>",
         parse_mode="HTML"
     )
     await send_colored(
         message.chat.id,
-        f"🎉 <b>Congratulations!</b>\n\n"
-        f"💎 You have successfully received <b>Free Premium</b> for <b>{c_days_str} days</b>!\n"
-        f"🚀 Enjoy full-speed 24/7 hosting on <b>GOD X TEAM</b>.",
+        f"🎉 <b>Congratulations!</b>\n\n💎 You have successfully received <b>Free Premium</b> for <b>{c_days_str} days</b>!\n🚀 Enjoy full-speed 24/7 hosting on <b>GOD X TEAM</b>.",
         get_main_keyboard(uid)
     )
 
@@ -1082,9 +1062,9 @@ async def _show_file_menu(chat_id: int, message_id: int, uid: int, file_name: st
     ext = Path(file_name).suffix.lower()
 
     text = (
-        f"╔══════════════════════════╗\n"
-        f"   🤖 <b>BOT FILE CONTROL</b> 🤖\n"
-        f"╚══════════════════════════╝\n\n"
+        f"╔══════════════════╗\n"
+        f"  🤖 <b>BOT FILE CONTROL</b> 🤖\n"
+        f"╚══════════════════╝\n\n"
         f"📄 <b>File:</b> <code>{html_lib.escape(file_name)}</code>\n"
         f"📊 <b>Status:</b> {status}\n\n"
         f"👇 Manage your hosted bot below:"
